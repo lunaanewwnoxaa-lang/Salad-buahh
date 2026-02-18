@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Takjil Ramadhan - Salad Buah 15K</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #0f3d2e, #145c3f);
+    color: white;
+    text-align: center;
+}
+
+header {
+    background: #0a2e23;
+    padding: 20px;
+    color: gold;
+}
+
+.container {
+    padding: 20px;
+}
+
+img {
+    width: 220px;
+    border-radius: 15px;
+    margin: 15px 0;
+}
+
+.price {
+    font-size: 20px;
+    color: gold;
+    font-weight: bold;
+}
+
+input, textarea, select {
+    width: 85%;
+    padding: 8px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: none;
+}
+
+button {
+    background: gold;
+    color: #0f3d2e;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+footer {
+    margin-top: 30px;
+    padding: 10px;
+    background: #0a2e23;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌙 Takjil Ramadhan</h1>
+    <p>Salad Buah Segar - Rp 15.000</p>
+</header>
+
+<div class="container">
+
+<!-- Gambar Salad Buah (langsung muncul tanpa internet) -->
+<svg width="220" height="220" viewBox="0 0 250 250">
+    <ellipse cx="125" cy="170" rx="80" ry="30" fill="#ffffff"/>
+    <rect x="45" y="120" width="160" height="50" fill="#f5f5f5"/>
+    <circle cx="90" cy="120" r="20" fill="#ff4d4d"/>
+    <circle cx="130" cy="110" r="20" fill="#ffa500"/>
+    <circle cx="160" cy="125" r="18" fill="#ffff66"/>
+    <circle cx="110" cy="135" r="18" fill="#66ff66"/>
+    <circle cx="145" cy="140" r="18" fill="#ff99cc"/>
+    <rect x="95" y="95" width="60" height="10" fill="gold"/>
+</svg>
+
+<p class="price">Harga: Rp 15.000 / cup</p>
+<p>📍 Sekitar Rancaekek, Bandung</p>
+
+<h3>Form Pemesanan</h3>
+
+<input type="text" id="nama" placeholder="Nama Pemesan">
+<input type="number" id="jumlah" placeholder="Jumlah Cup">
+<textarea id="alamat" placeholder="Alamat Pengantaran"></textarea>
+
+<select id="wa">
+    <option value="6282114822875">WA Alamina</option>
+    <option value="6285712886469">WA Lana</option>
+</select>
+
+<br><br>
+
+<a id="linkWA" href="#" target="_blank">
+    <button onclick="buatLink()">Pesan Sekarang</button>
+</a>
+
+</div>
+
+<footer>
+    <p>✨ Segar & Cocok untuk Berbuka ✨</p>
+</footer>
+
+<script>
+function buatLink() {
+    var nama = document.getElementById("nama").value;
+    var jumlah = document.getElementById("jumlah").value;
+    var alamat = document.getElementById("alamat").value;
+    var nomor = document.getElementById("wa").value;
+
+    var pesan = "Assalamualaikum, saya ingin pesan Salad Buah Ramadhan.\n" +
+                "Nama: " + nama + "\n" +
+                "Jumlah: " + jumlah + " cup\n" +
+                "Alamat: " + alamat;
+
+    var link = "https://wa.me/" + nomor + "?text=" + encodeURIComponent(pesan);
+
+    document.getElementById("linkWA").href = link;
+}
+</script>
+
+</body>
+  </html>
